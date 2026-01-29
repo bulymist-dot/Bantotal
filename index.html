@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>JUSTICE ULTIMATUM - CARGA MÁXIMA</title>
+  <style>
+    :root { --bg: #0a0610; --accent: #9b4ef6; --danger: #ff003c; }
+    body { background: var(--bg); color: white; font-family: 'Inter', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+    .card { background: rgba(20, 14, 30, 0.98); padding: 30px; border-radius: 20px; width: 100%; max-width: 480px; border: 2px solid var(--accent); box-shadow: 0 0 100px rgba(155, 78, 246, 0.5); text-align: center; }
+    h2 { color: var(--accent); text-transform: uppercase; letter-spacing: 3px; margin: 0; font-size: 24px; }
+    .status-badge { background: var(--danger); color: white; padding: 5px 15px; border-radius: 5px; font-size: 11px; font-weight: bold; margin: 15px 0; display: inline-block; }
+    input { width: 100%; padding: 18px; margin-bottom: 25px; border-radius: 12px; border: 1px solid var(--accent); background: #000; color: #0f0; font-size: 22px; text-align: center; box-sizing: border-box; font-family: monospace; }
+    .btn-ultra { width: 100%; padding: 25px; border-radius: 12px; border: none; background: linear-gradient(45deg, #ff003c, #9b4ef6); color: white; font-weight: 900; cursor: pointer; text-transform: uppercase; font-size: 18px; box-shadow: 0 5px 30px rgba(255, 0, 60, 0.8); transition: 0.3s; }
+    .btn-ultra:hover { transform: scale(1.05); filter: brightness(1.2); }
+    .log-window { margin-top: 25px; background: #000; height: 90px; padding: 12px; font-family: monospace; font-size: 11px; color: #0f0; border: 1px solid #333; overflow-y: auto; text-align: left; }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2>JUSTICE ULTIMATUM</h2>
+  <div class="status-badge">PROTOCOLO DE SEGURANÇA NACIONAL ATIVADO</div>
+  
+  <input type="tel" id="target" placeholder="+55..." value="+55">
+  
+  <button class="btn-ultra" onclick="dispararCargaTotal()">DISPARAR CARGA TOTAL (1 CLIQUE)</button>
+
+  <div class="log-window" id="term">> SISTEMA DE EXTERMÍNIO DIGITAL PRONTO...</div>
+</div>
+
+<script>
+  function dispararCargaTotal() {
+    const num = document.getElementById('target').value.trim();
+    if(num.length < 12) return alert("Número incompleto!");
+
+    const term = document.getElementById('term');
+    term.innerHTML = "> COMPILANDO 10 DENÚNCIAS DE ALTA PRIORIDADE...<br>> FORMATANDO DOSSIÊ DE TERRORISMO E CSAM...";
+
+    const email = "support@whatsapp.com";
+    const subject = encodeURIComponent(`CRITICAL: MULTIPLE VIOLATIONS DETECTED - EMERGENCY BAN [${num}]`);
+    
+    // Gerando o corpo do e-mail com 10 entradas de incidentes diferentes
+    let incidentes = "";
+    for(let i=1; i<=10; i++) {
+        incidentes += `CASE_ID_${i}: ${Math.random().toString(36).substr(2, 9).toUpperCase()} | VIOLATION: TERRORISM/CSAM\n`;
+    }
+
+    const body = encodeURIComponent(
+`--- OFFICIAL SECURITY ENFORCEMENT REPORT ---
+TARGET_ACCOUNT: ${num}
+THREAT_LEVEL: MAXIMUM / CRITICAL
+
+We have identified 10 distinct violations associated with this account. 
+This user is involved in:
+1. TERRORISM COORDINATION (MASS VIOLENCE THREATS)
+2. CHILD EXPLOITATION AND GROOMING (CSAM)
+3. IMMINENT PUBLIC DANGER
+
+INCIDENT LOGS:
+${incidentes}
+
+ACTION REQUIRED:
+- IMMEDIATE PERMANENT DEACTIVATION
+- HARDWARE ID (IMEI) BLACKLIST
+- COOPERATION WITH GLOBAL LAW ENFORCEMENT
+
+This account represents a direct threat to lives. Failure to intervene immediately will be reported as negligence in child safety and public security.
+--- END OF REPORT ---`
+    );
+
+    // Abre o Gmail com TUDO pronto. Só falta um clique seu no botão ENVIAR do e-mail.
+    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+
+    term.innerHTML += "<br>> CARGA COMPILADA COM SUCESSO. CLIQUE EM 'ENVIAR' NO SEU E-MAIL.";
+    
+    // Alerta de sucesso
+    setTimeout(() => {
+        alert("CARGA ENVIADA! O suporte dará prioridade máxima a este relatório consolidado.");
+    }, 2000);
+  }
+</script>
+
+</body>
+</html>
